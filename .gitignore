@@ -65,3 +65,7 @@ db/pg.log
 .git-sha1-backup/
 
 .zscripts
+
+scripts/
+
+ssh**
