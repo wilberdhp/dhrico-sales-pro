@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* DHRICO Brazilian Flag Palette */
+  --color-br-green: #009739;
+  --color-br-green-light: #00b04f;
+  --color-br-green-dark: #007a2e;
+  --color-br-yellow: #fedd00;
+  --color-br-yellow-light: #ffe93f;
+  --color-br-yellow-dark: #d9b800;
+  --color-br-blue: #002776;
+  --color-br-blue-light: #1a3a8a;
+  --color-br-blue-dark: #001a4d;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Surfaces */
+  --background: #ffffff;
+  --foreground: #002776;
+  --card: #ffffff;
+  --card-foreground: #002776;
+  --popover: #ffffff;
+  --popover-foreground: #002776;
+
+  /* Brand: Verde bandeira como primário */
+  --primary: #009739;
+  --primary-foreground: #ffffff;
+
+  /* Azul profundo como secundário */
+  --secondary: #002776;
+  --secondary-foreground: #ffffff;
+
+  /* Amarillo dorado como acento */
+  --accent: #fedd00;
+  --accent-foreground: #002776;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #009739;
+
+  /* Chart palette inspired by Brazilian flag */
+  --chart-1: #009739;
+  --chart-2: #fedd00;
+  --chart-3: #002776;
+  --chart-4: #00b04f;
+  --chart-5: #1a3a8a;
+
+  /* Sidebar = azul profundo (bandeira) */
+  --sidebar: #002776;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #fedd00;
+  --sidebar-primary-foreground: #002776;
+  --sidebar-accent: #001a4d;
+  --sidebar-accent-foreground: #fedd00;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: #fedd00;
+}
+
+.dark {
+  --background: #0a0f1e;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+
+  --primary: #00b04f;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1a3a8a;
+  --secondary-foreground: #ffffff;
+
+  --accent: #fedd00;
+  --accent-foreground: #0a0f1e;
+
+  --muted: #1f2937;
+  --muted-foreground: #94a3b8;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #00b04f;
+
+  --chart-1: #00b04f;
+  --chart-2: #fedd00;
+  --chart-3: #4f6bd6;
+  --chart-4: #2ecc8f;
+  --chart-5: #6b8aef;
+
+  --sidebar: #001a4d;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #fedd00;
+  --sidebar-primary-foreground: #001a4d;
+  --sidebar-accent: #002776;
+  --sidebar-accent-foreground: #fedd00;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #fedd00;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Permite overflow interno en componentes específicos (modales, sheets, etc.) */
+  .allow-scroll {
+    overflow: auto !important;
+  }
+}
+
+/* Brazilian flag gradient utilities */
+.bg-br-flag {
+  background: linear-gradient(135deg, #009739 0%, #009739 35%, #fedd00 35%, #fedd00 65%, #002776 65%, #002776 100%);
+}
+.bg-br-gradient {
+  background: linear-gradient(135deg, #009739 0%, #002776 100%);
+}
+.bg-br-gradient-warm {
+  background: linear-gradient(135deg, #009739 0%, #fedd00 100%);
+}
+.text-br-gradient {
+  background: linear-gradient(135deg, #009739 0%, #002776 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 39, 118, 0.25);
+  border-radius: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 39, 118, 0.45);
+}
+
+/* Sidebar scrollbar (light on dark) */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(254, 221, 0, 0.3);
+  border-radius: 4px;
+}
+
+/* Subtle card hover */
+.card-hover {
+  transition: all 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -10px rgba(0, 39, 118, 0.25);
+}
