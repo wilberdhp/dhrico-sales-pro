@@ -13,7 +13,8 @@
     "db:reset": "prisma migrate reset",
     "test": "vitest run",
     "db:seed-massive": "tsx scripts/seed-massive.ts",
-    "db:pg-start": "bash scripts/pg-start.sh"
+    "db:pg-start": "bash scripts/pg-start.sh",
+    "postinstall": "prisma generate || true"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
